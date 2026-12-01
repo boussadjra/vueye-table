@@ -17,6 +17,7 @@ import {
   DataTableSelectRow,
   DataTableSortButton,
   DataTableStatus,
+  DataTableViewport,
 } from "@vueye-table/headless";
 import { describe, expect, it, vi } from "vitest";
 import { h, nextTick } from "vue";
@@ -41,7 +42,11 @@ describe("DataTableRoot", () => {
     expect(root.attributes("aria-rowcount")).toBe("8");
     expect(root.attributes("aria-colcount")).toBe("3");
     const headers = wrapper.findAll("th");
-    expect(headers.map((th) => th.attributes("aria-sort"))).toEqual(["none", "none", undefined]);
+    expect(headers.map((th) => th.attributes("aria-sort"))).toEqual([
+      undefined,
+      undefined,
+      undefined,
+    ]);
     expect(headers[1]?.attributes("style")).toContain("width: 80px");
     expect(headers[1]?.attributes("data-align")).toBe("end");
     expect(wrapper.findAll("tbody tr")).toHaveLength(3);
@@ -50,13 +55,40 @@ describe("DataTableRoot", () => {
 
     await wrapper.findAll("th button")[1]?.trigger("click");
     expect(headers[1]?.attributes("aria-sort")).toBe("ascending");
-    expect(wrapper.findAll("th button")[1]?.attributes("aria-label")).toBe("Age, sort descending");
+    expect(wrapper.findAll("th button")[1]?.attributes("aria-label")).toBe("Age");
+    expect(wrapper.findAll("th button")[1]?.attributes("aria-description")).toBe(
+      "Age, sort descending",
+    );
     await wrapper.findAll("th button")[1]?.trigger("click");
     expect(headers[1]?.attributes("aria-sort")).toBe("descending");
     expect(wrapper.get("tbody td").text()).toBe("Margaret");
     await wrapper.findAll("th button")[0]?.trigger("click", { shiftKey: true });
     expect(headers[0]?.attributes("data-sort")).toBe("asc");
     expect(headers[1]?.attributes("data-sort")).toBe("desc");
+    expect(headers[0]?.attributes("aria-sort")).toBeUndefined();
+    expect(headers[1]?.attributes("aria-sort")).toBe("descending");
+    expect(root.attributes("aria-description")).toBe(
+      "Sorted by Age descending, then First ascending",
+    );
+  });
+
+  it("names and makes a viewport focusable only while it overflows", async () => {
+    const wrapper = mount(DataTableViewport, {
+      props: { scrollLabel: "Inventory", virtual: false },
+    });
+    expect(wrapper.attributes("tabindex")).toBeUndefined();
+    Object.defineProperties(wrapper.element, {
+      clientWidth: { value: 360, configurable: true },
+      scrollWidth: { value: 720, configurable: true },
+    });
+    await wrapper.setProps({ scrollLabel: "Warehouse inventory" });
+    expect(wrapper.attributes("role")).toBe("region");
+    expect(wrapper.attributes("tabindex")).toBe("0");
+    expect(wrapper.attributes("aria-label")).toBe("Warehouse inventory");
+    Object.defineProperty(wrapper.element, "clientWidth", { value: 800 });
+    await wrapper.setProps({ scrollLabel: "Inventory" });
+    expect(wrapper.attributes("tabindex")).toBeUndefined();
+    wrapper.unmount();
   });
 
   it("passes state to slots at every level", async () => {

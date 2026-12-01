@@ -41,19 +41,19 @@ overrides, with no build step and no JavaScript.
 
 ## Light and dark
 
-Dark colors apply under `prefers-color-scheme: dark`. `theme="light"` or `theme="dark"` forces one
-on a component, which writes `data-vt-theme` on its surface.
+The default palette follows the browser's preferred color scheme. `theme="light"` or `theme="dark"`
+sets the scheme on the component's surface, including its native controls and scrollbars.
 
 The theme's own defaults sit at zero specificity, on the outermost themed element only: any rule
 of yours that sets a token wins, and toolbars, menus and footers inside a table inherit the table's
 tokens rather than declaring their own.
 
-When a site has its own switch, usually a `dark` class on `<html>`, give the table
-`theme="inherit"`: it then declares no colors at all, ignores the operating system, and takes the
-tokens the page declares, in the page's own light and dark themes:
+If your site has a theme switch, use `theme="inherit"` to take the color scheme and tokens from
+the host. For example:
 
 ```css
 :root {
+  color-scheme: light;
   --vt-bg: #ffffff;
   --vt-fg: #14121c;
   --vt-border: #e7e3ef;
@@ -61,6 +61,7 @@ tokens the page declares, in the page's own light and dark themes:
 }
 
 :root.dark {
+  color-scheme: dark;
   --vt-bg: #0f0e18;
   --vt-fg: #edecf6;
   --vt-border: #232132;

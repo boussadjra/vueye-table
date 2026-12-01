@@ -321,7 +321,7 @@ export function createTreeFlattener<TRow>(): (
       tree.autoExpanded.has(node.row.key);
     const walk = (roots: readonly TreeNode<TRow>[]): TreeNode<TRow>[] => {
       const output: TreeNode<TRow>[] = [];
-      const stack = [...roots].reverse();
+      const stack = roots.toReversed();
       while (stack.length) {
         const node = stack.pop()!;
         output.push(node);

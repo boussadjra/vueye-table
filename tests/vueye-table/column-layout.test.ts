@@ -14,6 +14,26 @@ const columns = [
 ];
 
 describe("component column layout", () => {
+  it("announces a valid width range and lets users enter widths without dragging", async () => {
+    const wrapper = mount(VueyeTable, {
+      props: { data, columns: [{ id: "name", width: 220, minWidth: 120 }], resizableColumns: true },
+    });
+    const handle = wrapper.get('[role="separator"]');
+    expect(handle.attributes("aria-valuenow")).toBe("220");
+    expect(handle.attributes("aria-valuetext")).toBe("220 px");
+    expect(Number(handle.attributes("aria-valuemax"))).toBeGreaterThan(220);
+    const field = wrapper.get("[data-column-width] input");
+    await field.setValue("265");
+    await field.trigger("keydown", { key: "Enter" });
+    expect(handle.attributes("aria-valuenow")).toBe("265");
+    expect(wrapper.emitted("update:columnSizing")).toEqual([[{ name: 265 }]]);
+    await field.setValue("80");
+    expect(handle.attributes("aria-valuenow")).toBe("120");
+    await field.setValue("");
+    expect((field.element as HTMLInputElement).value).toBe("120");
+    wrapper.unmount();
+  });
+
   it("uses the same constrained fallback for unsized virtual columns and their resize handles", async () => {
     const wrapper = mount(VueyeGrid, {
       props: {

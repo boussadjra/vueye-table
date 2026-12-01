@@ -9,7 +9,8 @@ import ResizableColumns from "../.vitepress/theme/components/ResizableColumns.vu
 
 # Resizable and pinned columns
 
-Resize a header by dragging its edge, or focus the handle and use the arrow keys. Switch between
+Resize a header by dragging its edge, using the arrow keys on the handle, or opening the width
+control and entering a value in pixels. Switch between
 the full table and grid, turn virtualization on or off, and try right-to-left layout. The resize
 count changes once per completed drag. Pin positions and widths are controlled through `v-model`.
 

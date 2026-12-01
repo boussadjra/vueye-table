@@ -59,6 +59,7 @@ import {
   columnLayoutProps,
   provideColumnOffset,
   injectColumnOffset,
+  sortDescription,
 } from "./shared";
 import {
   createComponentVirtual,
@@ -95,6 +96,7 @@ export const DataTableRoot = defineComponent({
   },
   setup(props, { slots }) {
     provideDataTable(props.table);
+    const locale = useTableLocale();
     provideColumnOffset(() => props.leadingColumns);
     const hierarchy = provideHierarchy(props.table, props);
     const element = shallowRef<HTMLElement>();
@@ -114,6 +116,7 @@ export const DataTableRoot = defineComponent({
           ),
           "data-column-layout": flag(layout.enabled()),
           role: props.table.tree || props.table.grouped ? "treegrid" : undefined,
+          "aria-description": sortDescription(props.table, locale().messages.sortOrder),
           "aria-rowcount":
             rowLayout.count ??
             (props.table.tree ? props.table.processedRows.length : props.table.rowCount) + 1,
@@ -243,13 +246,8 @@ export const DataTableHeaderCell = defineComponent({
     return () => {
       const { column } = props;
       const sort = table.getSort(column.id);
-      const ariaSort = sort
-        ? sort.direction === "asc"
-          ? "ascending"
-          : "descending"
-        : column.sortable
-          ? "none"
-          : undefined;
+      const ariaSort =
+        sort?.priority === 0 ? (sort.direction === "asc" ? "ascending" : "descending") : undefined;
       const content =
         slots.default?.({
           column,
@@ -308,12 +306,19 @@ export const DataTableSortButton = defineComponent({
     return () => {
       const sort = table.getSort(props.column.id);
       const next = !sort ? "ascending" : sort.direction === "asc" ? "descending" : "unsorted";
+      const { messages } = locale();
+      const nextAction = messages.sortBy(props.column.header, next);
+      const order =
+        sort?.priority === 0 && table.state.sorting.length > 1
+          ? sortDescription(table, messages.sortOrder)
+          : undefined;
       return h(
         props.as,
         {
           type: props.as === "button" ? "button" : undefined,
           "data-sort": sort?.direction,
-          "aria-label": locale().messages.sortBy(props.column.header, next),
+          "aria-label": props.column.header,
+          "aria-description": order ? `${order}. ${nextAction}` : nextAction,
           onClick: (event: MouseEvent) =>
             table.toggleSort(props.column.id, { multi: event.shiftKey }),
         },
@@ -605,18 +610,18 @@ export const DataTableRow = defineComponent({
       const position =
         props.rowIndex ??
         (item?.renderItem.kind === "row" ? item.renderItem.rowIndex : table.gridRows.indexOf(row));
+      const presentationIndex = rowLayout?.index(row.key);
       return h(
         props.as,
         mergeProps(props.attributes ?? {}, {
           "aria-rowindex":
-            rowLayout?.index(row.key) ??
-            (position === -1 ? undefined : table.pageStart + position + 1),
+            presentationIndex ?? (position === -1 ? undefined : table.pageStart + position + 1),
           "aria-selected": table.selectionMode === "none" ? undefined : String(selected),
           "aria-level": rowLayout?.level(row.key),
           "data-selected": flag(selected),
           "data-key": String(row.key),
           "data-dirty": flag(row.isDirty),
-          ...hierarchyRowAttrs(table, row, hierarchy),
+          ...hierarchyRowAttrs(table, row, hierarchy, presentationIndex),
           tabindex: table.tree
             ? (hierarchy?.focusKey ?? table.gridRows[0]?.key) === row.key
               ? 0

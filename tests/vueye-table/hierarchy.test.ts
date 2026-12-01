@@ -165,7 +165,8 @@ describe("full hierarchy components", () => {
     await wrapper.findAll("[data-expand-toggle]")[0]!.trigger("click");
     expect(wrapper.get("[data-detail] td").attributes("colspan")).toBe("3");
     expect(render.mock.calls.filter(([cell]) => cell.display === "Other folder")).toHaveLength(1);
-    expect(wrapper.get("[role=grid]").attributes("aria-rowcount")).toBe("3");
+    expect(wrapper.get("[role=grid]").attributes("aria-rowcount")).toBe("4");
+    expect(wrapper.get("[data-detail]").attributes("aria-rowindex")).toBe("3");
     await wrapper.get("[role=grid]").trigger("keydown", { key: "ArrowDown" });
     expect(wrapper.get("[role=grid]").attributes("aria-activedescendant")).toMatch(/-r1-c0$/u);
     wrapper.unmount();

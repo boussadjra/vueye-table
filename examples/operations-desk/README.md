@@ -1,12 +1,11 @@
 # Operations desk
 
 A standalone Nuxt warehouse application for testing the published vueye-table prerelease packages.
-It has its own dependency lockfile and installs all six packages at `3.0.0-rc.1` from npm. It does
+It has its own dependency lockfile and installs all six packages at `3.0.0-rc.2` from npm. It does
 not use workspace aliases or source builds.
 
-The historical beta.1 record is preserved in [ACCEPTANCE.md](./ACCEPTANCE.md). The RC.1 record
-separates published-package functional results, automated accessibility findings, actual NVDA
-checks, and verification of unpublished corrections. See the [3.0 contract](../../docs/guide/beta.md).
+The [acceptance record](./ACCEPTANCE.md) contains the RC.2 retest, earlier published-package
+checks, and the scoped NVDA session. See the [3.0 contract](../../docs/guide/beta.md).
 
 ## Run
 
@@ -39,7 +38,7 @@ For the automated browser matrix after building:
 ```sh
 pnpm exec playwright install --with-deps chromium firefox webkit
 pnpm test:browser
-# Separate automated WCAG 2.1 AA audit; known RC.1 blockers make this fail:
+# Separate automated WCAG 2.1 AA audit
 pnpm test:a11y
 ```
 
@@ -98,7 +97,7 @@ The acceptance log preserves alpha.10's [accessible column counts #111](https://
 
 These fixes were published together in alpha.11. Alpha.12 adds the virtual tree keyboard-focus
 and grid pointer/editor-focus fixes from [#118](https://github.com/boussadjra/vueye-table/issues/118)
-and [#119](https://github.com/boussadjra/vueye-table/issues/119). Beta.1 included all five fixes. The consumer now pins RC.1, and
+and [#119](https://github.com/boussadjra/vueye-table/issues/119). Beta.1 included all five fixes. The consumer now pins RC.2, and
 `node scripts/reproduce-column-semantics.mjs` must pass during verification. Rerun both automated
 checks and browser workflows after every package-pin update. Passing this project is one beta gate; it does
 not establish production readiness. The [beta contract](../../docs/guide/beta.md) records the API and

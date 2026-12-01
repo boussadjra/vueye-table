@@ -31,6 +31,7 @@ export {
   type LoadedParts,
   type RangeParts,
   type SortStep,
+  type SortOrderEntry,
   type TableMessages,
 } from "./messages";
 export { createCollator, foldText, type TextNormalizer } from "./text";

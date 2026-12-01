@@ -87,7 +87,7 @@ export function layoutColumns<TRow>(
   for (const side of ["start", "end"] as const) {
     const visible = regions[side].filter((column) => !hidden.has(column.id));
     const edge = side === "start" ? visible.at(-1)?.id : visible[0]?.id;
-    const traversal = side === "start" ? regions[side] : [...regions[side]].reverse();
+    const traversal = side === "start" ? regions[side] : regions[side].toReversed();
     for (const column of traversal) {
       const isVisible = !hidden.has(column.id);
       byId.set(

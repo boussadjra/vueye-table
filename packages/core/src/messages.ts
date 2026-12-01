@@ -26,6 +26,11 @@ export interface LoadedParts {
 /** The next sort a header button applies when pressed. */
 export type SortStep = "ascending" | "descending" | "unsorted";
 
+export interface SortOrderEntry {
+  readonly header: string;
+  readonly direction: Exclude<SortStep, "unsorted">;
+}
+
 /**
  * Every word the components show or announce. A host passes its own, in its own language, through
  * the `messages` option of a table, a grid or the plugin; whatever it leaves out keeps the English
@@ -47,6 +52,7 @@ export interface TableMessages {
   readonly unpinRow: string;
   readonly resizeColumn: (header: string) => string;
   readonly resizeColumnHelp: string;
+  readonly columnWidth?: (header: string) => string;
   readonly pinColumnStart: string;
   readonly pinColumnEnd: string;
   readonly unpinColumn: string;
@@ -73,6 +79,8 @@ export interface TableMessages {
   readonly childrenError: string;
   readonly retryChildren: string;
   readonly sortBy: (header: string, next: SortStep) => string;
+  readonly sortOrder?: (columns: readonly SortOrderEntry[]) => string;
+  readonly tableViewport?: string;
   readonly selectAllRows: string;
   readonly selectRow: (row: { readonly position: Count }) => string;
   readonly rowActions: string;
@@ -105,7 +113,7 @@ export interface TableMessages {
 const rows = (count: Count): string => `${count.text} ${count.value === 1 ? "row" : "rows"}`;
 
 /** The English words, the default of every table. */
-export const defaultTableMessages: TableMessages = Object.freeze({
+export const defaultTableMessages: Required<TableMessages> = Object.freeze({
   groupLabel: (header: string, value: string, count: Count) =>
     `${header}: ${value}, ${rows(count)}`,
   expandGroup: (label: string) => `Expand ${label}`,
@@ -123,6 +131,7 @@ export const defaultTableMessages: TableMessages = Object.freeze({
   resizeColumn: (header: string) => `Resize ${header}`,
   resizeColumnHelp:
     "Use arrow keys to resize. Hold Shift for larger steps. Enter resets the width.",
+  columnWidth: (header: string) => `Width of ${header} in pixels`,
   pinColumnStart: "Pin to start",
   pinColumnEnd: "Pin to end",
   unpinColumn: "Unpin",
@@ -157,6 +166,9 @@ export const defaultTableMessages: TableMessages = Object.freeze({
   childrenError: "Could not load children. Retry children in the affected row.",
   retryChildren: "Retry children",
   sortBy: (header: string, next: SortStep) => `${header}, sort ${next}`,
+  sortOrder: (columns: readonly SortOrderEntry[]) =>
+    `Sorted by ${columns.map(({ header, direction }) => `${header} ${direction}`).join(", then ")}`,
+  tableViewport: "Table scroll area",
   selectAllRows: "Select all rows",
   selectRow: ({ position }: { readonly position: Count }) => `Select row ${position.text}`,
   rowActions: "Row actions",
@@ -193,7 +205,7 @@ export function formatCount(value: number, locale?: string): Count {
 }
 
 /** The words a table speaks: the host's, then the defaults for whatever it leaves out. */
-export function resolveTableMessages(messages?: Partial<TableMessages>): TableMessages {
+export function resolveTableMessages(messages?: Partial<TableMessages>): Required<TableMessages> {
   if (!messages) return defaultTableMessages;
   const defined = Object.fromEntries(
     Object.entries(messages).filter(([, value]) => value !== undefined),

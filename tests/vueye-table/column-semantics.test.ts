@@ -9,6 +9,41 @@ const indices = (cells: readonly { attributes: (name: string) => string | undefi
   cells.map((cell) => cell.attributes("aria-colindex"));
 
 describe("rendered column coordinates", () => {
+  it.each([false, true])("counts expanded details on page 2 (virtual=%s)", async (virtual) => {
+    const wrapper = mount(VueyeTable, {
+      props: {
+        data: Array.from({ length: 4 }, (_, i) => ({
+          id: i + 1,
+          name: `Item ${i + 1}`,
+          quantity: i,
+        })),
+        columns,
+        expanded: [3],
+        paginate: true,
+        page: 2,
+        pageSize: 2,
+        virtual,
+      },
+      slots: { expanded: () => h("p", "Detail") },
+    });
+    expect(wrapper.get("table").attributes("aria-rowcount")).toBe("4");
+    expect(
+      wrapper.findAll("tr[aria-rowindex]").map((row) => row.attributes("aria-rowindex")),
+    ).toEqual(["1", "2", "3", "4"]);
+    expect(wrapper.get("[data-detail]").attributes("aria-rowindex")).toBe("3");
+    if (virtual) {
+      const viewport = wrapper.get(".vt-scroll");
+      Object.defineProperty(viewport.element, "clientHeight", { value: 200 });
+      await viewport.trigger("scroll");
+    }
+    await wrapper.setProps({ expanded: [] });
+    expect(wrapper.get("table").attributes("aria-rowcount")).toBe("5");
+    expect(
+      wrapper.findAll("tbody tr[data-key]").map((row) => row.attributes("aria-rowindex")),
+    ).toEqual(["4", "5"]);
+    wrapper.unmount();
+  });
+
   it.each([
     { actions: false, details: false, selection: false },
     { actions: true, details: false, selection: false },

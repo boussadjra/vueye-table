@@ -22,20 +22,20 @@ importers:
   .:
     dependencies:
       '@vueye-table/core':
-        specifier: 3.0.0-rc.1
-        version: 3.0.0-rc.1
+        specifier: 3.0.0-rc.2
+        version: 3.0.0-rc.2
       '@vueye-table/headless':
-        specifier: 3.0.0-rc.1
-        version: 3.0.0-rc.1(vue@3.5.43(typescript@6.0.3))
+        specifier: 3.0.0-rc.2
+        version: 3.0.0-rc.2(vue@3.5.43(typescript@6.0.3))
       '@vueye-table/nuxt':
-        specifier: 3.0.0-rc.1
-        version: 3.0.0-rc.1(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.5)(vite@8.3.6(@types/node@24.10.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)))(vue@3.5.43(typescript@6.0.3))
+        specifier: 3.0.0-rc.2
+        version: 3.0.0-rc.2(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.5)(vite@8.3.6(@types/node@24.10.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)))(vue@3.5.43(typescript@6.0.3))
       '@vueye-table/styled':
-        specifier: 3.0.0-rc.1
-        version: 3.0.0-rc.1(vue@3.5.43(typescript@6.0.3))
+        specifier: 3.0.0-rc.2
+        version: 3.0.0-rc.2(vue@3.5.43(typescript@6.0.3))
       '@vueye-table/vue':
-        specifier: 3.0.0-rc.1
-        version: 3.0.0-rc.1(vue@3.5.43(typescript@6.0.3))
+        specifier: 3.0.0-rc.2
+        version: 3.0.0-rc.2(vue@3.5.43(typescript@6.0.3))
       h3:
         specifier: 1.15.11
         version: 1.15.11
@@ -46,8 +46,8 @@ importers:
         specifier: 3.5.43
         version: 3.5.43(typescript@6.0.3)
       vueye-table:
-        specifier: 3.0.0-rc.1
-        version: 3.0.0-rc.1(vue@3.5.43(typescript@6.0.3))
+        specifier: 3.0.0-rc.2
+        version: 3.0.0-rc.2(vue@3.5.43(typescript@6.0.3))
     devDependencies:
       '@axe-core/playwright':
         specifier: 4.14.0
@@ -572,10 +572,6 @@ packages:
         optional: true
       '@rollup/plugin-babel':
         optional: true
-
-  '@nuxt/schema@4.6.0':
-    resolution: {integrity: sha512-lwAA2MDJ5WkNKqIpNnvH3gK1aHfh3DK8evQNbun+nzMKPP7MqpQ6rs/UClqTnhhhTwqkw0b6Sm24VRCVw7f4Tw==}
-    engines: {node: ^14.18.0 || >=16.10.0}
 
   '@nuxt/schema@4.6.4':
     resolution: {integrity: sha512-IZZpHY3bJ4RGDjNnlNGfN6VDIt4tAkSUc/Hg6KMZrqe6wjvWZn7hAQ9SiFnro7Rqqb37R23bBamytVXZrOtHAQ==}
@@ -1243,30 +1239,30 @@ packages:
   '@vue/shared@3.5.45':
     resolution: {integrity: sha512-ue9fgHmVNPlP7iW3+cxoBX/Cnlw53dHlVSw0JKGY6z1lObg8pHoj928M2nzG4/yVsMZ3NaRZ2s2z61uC16NDwQ==}
 
-  '@vueye-table/core@3.0.0-rc.1':
-    resolution: {integrity: sha512-0oJVKb0YeFsjfbRBgn9P9QFA6v+BvoO7RWaQmiW/zl2+nwSSmx+N5N6OyPVk3iGqh8o7Z1qV6+jAPSYcDIGCYg==}
+  '@vueye-table/core@3.0.0-rc.2':
+    resolution: {integrity: sha512-4fTK3+7F2yaB/0o7BOIXgxzg2kVft5fHTRBPQ4Do67j095jmb9z0vd/RrHwe75OpgoyGxtnSXP9hpGXF2B6DHw==}
     engines: {node: '>=22.12.0'}
 
-  '@vueye-table/headless@3.0.0-rc.1':
-    resolution: {integrity: sha512-wkomk7TwxeuaSQxgckjlcFUv787Xbbae7w1sCupCTr2ze9jEYStFoelYlhGDWEcquzASf1tVsysVczaQKHizRA==}
-    engines: {node: '>=22.12.0'}
-    peerDependencies:
-      vue: '>=3.5.0 <4'
-
-  '@vueye-table/nuxt@3.0.0-rc.1':
-    resolution: {integrity: sha512-HR9ZPLhoJVvH3lt4XSVLJCG+GiQRye+T00nMQNBDsUQG8txcbP7jSKXfa0AvjCNbHcrxDryTwHLo15LyEIkEnw==}
+  '@vueye-table/headless@3.0.0-rc.2':
+    resolution: {integrity: sha512-0t8jZQoLcA7B7uFAAGk201q48aiF3BlTD8O+hnKzCxTiaYm9RyBTcRGJdi9T0VvGWNsopEZpzDDI2Hqwjfmjxw==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       vue: '>=3.5.0 <4'
 
-  '@vueye-table/styled@3.0.0-rc.1':
-    resolution: {integrity: sha512-/BzvT2zbs38ySbhInQkAlT9sMaHqn69wjyzznYHqonYfPJis5VU5/V2dabR6JScWqFSgED7kpsf3Z+wII0Fkuw==}
+  '@vueye-table/nuxt@3.0.0-rc.2':
+    resolution: {integrity: sha512-iB8g8fJt8XjYwfP9v5z2kVbSW/hv7rAhBWX6/WKcC4uNZBO7IxvDrrvqZhqkTuBf3OfLNfKC/4mTZ8ATMxZEsw==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       vue: '>=3.5.0 <4'
 
-  '@vueye-table/vue@3.0.0-rc.1':
-    resolution: {integrity: sha512-J6X96YFsl/U+ODHQSKHgqdSVx4V2Es3Ln3jKnV+uyyRQEPOolJ8wO8p99foAhizTojU06lt/Niqu+tQsY4E7Ww==}
+  '@vueye-table/styled@3.0.0-rc.2':
+    resolution: {integrity: sha512-eqPHAzxb8f0zJI2TZlW51OuJ2Lom3LnJvhiymw7WPY40KmQGETAo4PqCBo80kj/7/0nuid2hrWW5yNe7oK5Nig==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      vue: '>=3.5.0 <4'
+
+  '@vueye-table/vue@3.0.0-rc.2':
+    resolution: {integrity: sha512-GbivbENK+nETideqZYIH3w9Me7H1XMsCIU0ubwfUV5trcoPULqAQNmhOnVIMPK+8OTvgQ0Bb2R2Uc4pWBvclRQ==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       vue: '>=3.5.0 <4'
@@ -3264,8 +3260,8 @@ packages:
       typescript:
         optional: true
 
-  vueye-table@3.0.0-rc.1:
-    resolution: {integrity: sha512-UHP1xbcKbC+DginiP5YC3+AkRGk/GiShmz907pN6VFhzUlbPIWvnDn8wH/+RG8RSlxmhlvT8pWfoAbTgYxAF8w==}
+  vueye-table@3.0.0-rc.2:
+    resolution: {integrity: sha512-ekia2ZbVM1//qk3qOzbcPzh2Pe9C3LZUiTsuxhGYW4d78t6VhOpIq2XSdBvj1H9ySgRWi0pEPDACcv/1DgfuCQ==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       vue: '>=3.5.0 <4'
@@ -3853,38 +3849,6 @@ snapshots:
       - utf-8-validate
       - vue
 
-  '@nuxt/kit@4.6.0(@nuxt/schema@4.6.0)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.5)(vite@8.3.6(@types/node@24.10.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)))':
-    dependencies:
-      consola: 3.4.2
-      defu: 6.1.7
-      destr: 2.0.5
-      errx: 0.2.2
-      exsolve: 1.1.3
-      ignore: 7.0.12
-      klona: 2.0.6
-      microdiff: 1.6.0
-      nostics: 1.3.0
-      package-manager-detector: 1.9.0
-      pathe: 2.0.3
-      rc9: 3.1.0
-      scule: 1.3.0
-      std-env: 4.3.0
-      tinyexec: 1.3.1
-      tinyglobby: 0.2.17
-      unctx: 3.0.1(magic-string@1.4.5)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.5)(vite@8.3.6(@types/node@24.10.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)))
-      verkit: 0.5.0
-    optionalDependencies:
-      '@nuxt/schema': 4.6.0
-      confbox: 0.3.2
-      dotenv: 17.4.2
-      giget: 3.3.1
-      jiti: 2.7.0
-      mlly: 1.8.2
-      rolldown: 1.2.16
-    transitivePeerDependencies:
-      - magic-string
-      - unplugin
-
   '@nuxt/kit@4.6.0(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.3)(mlly@1.8.2)(rolldown@1.2.16)(unplugin@3.4.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.5)(vite@8.3.6(@types/node@24.10.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)))':
     dependencies:
       consola: 3.4.2
@@ -4041,15 +4005,6 @@ snapshots:
       - vite
       - webpack
       - xml2js
-
-  '@nuxt/schema@4.6.0':
-    dependencies:
-      '@vue/shared': 3.5.43
-      defu: 6.1.7
-      nostics: 1.3.0
-      pathe: 2.0.3
-      pkg-types: 2.3.3
-      std-env: 4.3.0
 
   '@nuxt/schema@4.6.4':
     dependencies:
@@ -4553,7 +4508,7 @@ snapshots:
       '@babel/types': 7.29.8
       '@vue/babel-helper-vue-transform-on': 2.0.1
       '@vue/babel-plugin-resolve-type': 2.0.1(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
-      '@vue/shared': 3.5.43
+      '@vue/shared': 3.5.45
     optionalDependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
     transitivePeerDependencies:
@@ -4707,20 +4662,20 @@ snapshots:
 
   '@vue/shared@3.5.45': {}
 
-  '@vueye-table/core@3.0.0-rc.1': {}
+  '@vueye-table/core@3.0.0-rc.2': {}
 
-  '@vueye-table/headless@3.0.0-rc.1(vue@3.5.43(typescript@6.0.3))':
+  '@vueye-table/headless@3.0.0-rc.2(vue@3.5.43(typescript@6.0.3))':
     dependencies:
-      '@vueye-table/core': 3.0.0-rc.1
-      '@vueye-table/vue': 3.0.0-rc.1(vue@3.5.43(typescript@6.0.3))
+      '@vueye-table/core': 3.0.0-rc.2
+      '@vueye-table/vue': 3.0.0-rc.2(vue@3.5.43(typescript@6.0.3))
       vue: 3.5.43(typescript@6.0.3)
 
-  '@vueye-table/nuxt@3.0.0-rc.1(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.5)(vite@8.3.6(@types/node@24.10.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)))(vue@3.5.43(typescript@6.0.3))':
+  '@vueye-table/nuxt@3.0.0-rc.2(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.5)(vite@8.3.6(@types/node@24.10.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)))(vue@3.5.43(typescript@6.0.3))':
     dependencies:
-      '@nuxt/kit': 4.6.0(@nuxt/schema@4.6.0)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.5)(vite@8.3.6(@types/node@24.10.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)))
-      '@nuxt/schema': 4.6.0
+      '@nuxt/kit': 4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.5)(vite@8.3.6(@types/node@24.10.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)))
+      '@nuxt/schema': 4.6.4
       vue: 3.5.43(typescript@6.0.3)
-      vueye-table: 3.0.0-rc.1(vue@3.5.43(typescript@6.0.3))
+      vueye-table: 3.0.0-rc.2(vue@3.5.43(typescript@6.0.3))
     transitivePeerDependencies:
       - confbox
       - dotenv
@@ -4732,16 +4687,16 @@ snapshots:
       - rolldown
       - unplugin
 
-  '@vueye-table/styled@3.0.0-rc.1(vue@3.5.43(typescript@6.0.3))':
+  '@vueye-table/styled@3.0.0-rc.2(vue@3.5.43(typescript@6.0.3))':
     dependencies:
-      '@vueye-table/core': 3.0.0-rc.1
-      '@vueye-table/headless': 3.0.0-rc.1(vue@3.5.43(typescript@6.0.3))
-      '@vueye-table/vue': 3.0.0-rc.1(vue@3.5.43(typescript@6.0.3))
+      '@vueye-table/core': 3.0.0-rc.2
+      '@vueye-table/headless': 3.0.0-rc.2(vue@3.5.43(typescript@6.0.3))
+      '@vueye-table/vue': 3.0.0-rc.2(vue@3.5.43(typescript@6.0.3))
       vue: 3.5.43(typescript@6.0.3)
 
-  '@vueye-table/vue@3.0.0-rc.1(vue@3.5.43(typescript@6.0.3))':
+  '@vueye-table/vue@3.0.0-rc.2(vue@3.5.43(typescript@6.0.3))':
     dependencies:
-      '@vueye-table/core': 3.0.0-rc.1
+      '@vueye-table/core': 3.0.0-rc.2
       vue: 3.5.43(typescript@6.0.3)
 
   abbrev@3.0.1: {}
@@ -4901,13 +4856,13 @@ snapshots:
       confbox: 0.2.4
       defu: 6.1.7
       dotenv: 17.4.2
-      exsolve: 1.1.3
+      exsolve: 1.2.0
       giget: 3.3.1
       jiti: 2.7.0
       ohash: 2.0.12
       pathe: 2.0.3
       perfect-debounce: 2.1.0
-      pkg-types: 2.3.3
+      pkg-types: 2.4.0
       rc9: 3.1.0
     optionalDependencies:
       magicast: 0.5.5
@@ -5232,7 +5187,7 @@ snapshots:
     dependencies:
       '@sindresorhus/merge-streams': 4.0.0
       fast-glob: 3.3.3
-      ignore: 7.0.12
+      ignore: 7.0.14
       is-path-inside: 4.0.0
       micromatch: 4.0.8
       slash: 5.1.0
@@ -6416,7 +6371,7 @@ snapshots:
       mlly: 1.8.2
       pathe: 2.0.3
       picomatch: 4.0.7
-      pkg-types: 2.3.3
+      pkg-types: 2.4.0
       scule: 1.3.0
       strip-literal: 4.0.0
       tinyglobby: 0.2.17
@@ -6544,12 +6499,12 @@ snapshots:
 
   unwasm@0.5.3:
     dependencies:
-      exsolve: 1.1.3
+      exsolve: 1.2.0
       knitwork: 1.3.0
       magic-string: 0.30.21
       mlly: 1.8.2
       pathe: 2.0.3
-      pkg-types: 2.3.3
+      pkg-types: 2.4.0
 
   update-browserslist-db@1.3.4(browserslist@4.29.3):
     dependencies:
@@ -6730,12 +6685,12 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  vueye-table@3.0.0-rc.1(vue@3.5.43(typescript@6.0.3)):
+  vueye-table@3.0.0-rc.2(vue@3.5.43(typescript@6.0.3)):
     dependencies:
-      '@vueye-table/core': 3.0.0-rc.1
-      '@vueye-table/headless': 3.0.0-rc.1(vue@3.5.43(typescript@6.0.3))
-      '@vueye-table/styled': 3.0.0-rc.1(vue@3.5.43(typescript@6.0.3))
-      '@vueye-table/vue': 3.0.0-rc.1(vue@3.5.43(typescript@6.0.3))
+      '@vueye-table/core': 3.0.0-rc.2
+      '@vueye-table/headless': 3.0.0-rc.2(vue@3.5.43(typescript@6.0.3))
+      '@vueye-table/styled': 3.0.0-rc.2(vue@3.5.43(typescript@6.0.3))
+      '@vueye-table/vue': 3.0.0-rc.2(vue@3.5.43(typescript@6.0.3))
       vue: 3.5.43(typescript@6.0.3)
 
   webidl-conversions@3.0.1: {}

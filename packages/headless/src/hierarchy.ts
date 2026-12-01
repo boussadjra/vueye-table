@@ -87,6 +87,7 @@ export function hierarchyRowAttrs(
   table: AnyDataTableBinding,
   row: TableRow<unknown>,
   context?: Hierarchy,
+  presentationIndex?: number,
 ): Record<string, unknown> {
   if (!table.tree) return {};
   let positions = siblingCache.get(table.processedRows);
@@ -118,7 +119,7 @@ export function hierarchyRowAttrs(
     "aria-expanded": row.canExpand ? String(row.isExpanded) : undefined,
     "aria-setsize": position?.size,
     "aria-posinset": position?.position,
-    "aria-rowindex": position ? position.index + 2 : undefined,
+    "aria-rowindex": presentationIndex ?? (position ? position.index + 2 : undefined),
     "aria-busy": row.childStatus === "loading" ? "true" : undefined,
   };
 }
