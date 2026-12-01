@@ -1,5 +1,12 @@
 # @vueye-table/nuxt
 
+## 3.0.0-rc.3
+
+### Patch Changes
+
+- Updated dependencies [9c53317]
+  - vueye-table@3.0.0-rc.3
+
 ## 3.0.0-rc.2
 
 ### Patch Changes
