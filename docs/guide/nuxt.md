@@ -8,7 +8,7 @@ see [editing](/guide/editing).
 <!-- current-release:start -->
 
 ```bash
-pnpm add @vueye-table/nuxt@3.0.0-rc.2
+pnpm add @vueye-table/nuxt@3.0.0-rc.3
 ```
 
 <!-- current-release:end -->

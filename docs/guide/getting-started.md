@@ -5,7 +5,7 @@
 <!-- current-release:start -->
 
 ```bash
-pnpm add vueye-table@3.0.0-rc.2
+pnpm add vueye-table@3.0.0-rc.3
 ```
 
 <!-- current-release:end -->

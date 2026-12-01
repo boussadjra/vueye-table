@@ -1,5 +1,17 @@
 # @vueye-table/styled
 
+## 3.0.0-rc.3
+
+### Patch Changes
+
+- 9c53317: Show keyboard focus on spreadsheet entry and in forced colors. Include expanded details in
+  accessible row coordinates and announce multi-column sort order with stable button names. Add a
+  column-width field, accessible scroll viewports, and native controls that follow the table theme.
+- Updated dependencies [9c53317]
+  - @vueye-table/core@3.0.0-rc.3
+  - @vueye-table/vue@3.0.0-rc.3
+  - @vueye-table/headless@3.0.0-rc.3
+
 ## 3.0.0-rc.2
 
 ### Patch Changes
