@@ -6,10 +6,9 @@
  * zero specificity: toolbars, menus and footers inside a table inherit the table's tokens, and any
  * host rule that sets a token wins over the default without a specificity fight.
  *
- * Dark colors apply under prefers-color-scheme unless a surface is forced light, and always under
- * data-vt-theme="dark". data-vt-theme="inherit" declares no colors at all: the host sets them on
- * an ancestor, in its own light and dark themes. Sizes keep their defaults unless the host sets
- * them too.
+ * The outermost theme follows the system by default. Forced schemes also style native controls.
+ * data-vt-theme="inherit" takes both colors and the scheme from the host. Sizes keep their
+ * defaults unless the host sets them too.
  */
 
 :where(.vt-surface, .vt-theme):where(:not(:is(.vt-surface, .vt-theme) *)) {
@@ -31,20 +30,21 @@
 :where(.vt-surface, .vt-theme):where(:not(:is(.vt-surface, .vt-theme) *)):where(
   :not([data-vt-theme="inherit"])
 ) {
-  --vt-bg: #ffffff;
-  --vt-fg: #1f2328;
-  --vt-muted: #656d76;
-  --vt-border: #d8dee4;
-  --vt-header-bg: #f6f8fa;
-  --vt-stripe: #f9fafb;
-  --vt-hover: #f0f3f6;
-  --vt-accent: #3b5bdb;
-  --vt-accent-fg: #ffffff;
-  --vt-selected: #edf2ff;
-  --vt-range: rgb(59 91 219 / 0.1);
-  --vt-focus: #3b5bdb;
-  --vt-danger: #cf222e;
-  --vt-shadow: 0 8px 24px rgb(31 35 40 / 0.12);
+  color-scheme: light dark;
+  --vt-bg: light-dark(#ffffff, #0d1117);
+  --vt-fg: light-dark(#1f2328, #e6edf3);
+  --vt-muted: light-dark(#656d76, #8d96a0);
+  --vt-border: light-dark(#d8dee4, #30363d);
+  --vt-header-bg: light-dark(#f6f8fa, #161b22);
+  --vt-stripe: light-dark(#f9fafb, #11161d);
+  --vt-hover: light-dark(#f0f3f6, #1c2129);
+  --vt-accent: light-dark(#3b5bdb, #7b93ff);
+  --vt-accent-fg: light-dark(#ffffff, #0d1117);
+  --vt-selected: light-dark(#edf2ff, #1b2440);
+  --vt-range: light-dark(rgb(59 91 219 / 0.1), rgb(123 147 255 / 0.16));
+  --vt-focus: light-dark(#3b5bdb, #7b93ff);
+  --vt-danger: light-dark(#cf222e, #ff7b72);
+  --vt-shadow: 0 8px 24px light-dark(rgb(31 35 40 / 0.12), rgb(0 0 0 / 0.5));
 }
 
 .vt-surface,
@@ -87,42 +87,12 @@
   --vt-cell-y: 0.9rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :where(.vt-surface, .vt-theme):where(:not(:is(.vt-surface, .vt-theme) *)):where(
-    :not([data-vt-theme="light"], [data-vt-theme="inherit"])
-  ) {
-    --vt-bg: #0d1117;
-    --vt-fg: #e6edf3;
-    --vt-muted: #8d96a0;
-    --vt-border: #30363d;
-    --vt-header-bg: #161b22;
-    --vt-stripe: #11161d;
-    --vt-hover: #1c2129;
-    --vt-accent: #7b93ff;
-    --vt-accent-fg: #0d1117;
-    --vt-selected: #1b2440;
-    --vt-range: rgb(123 147 255 / 0.16);
-    --vt-focus: #7b93ff;
-    --vt-danger: #ff7b72;
-    --vt-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
-  }
+:where(.vt-surface, .vt-theme):where([data-vt-theme="light"]) {
+  color-scheme: only light;
 }
 
 :where(.vt-surface, .vt-theme):where([data-vt-theme="dark"]) {
-  --vt-bg: #0d1117;
-  --vt-fg: #e6edf3;
-  --vt-muted: #8d96a0;
-  --vt-border: #30363d;
-  --vt-header-bg: #161b22;
-  --vt-stripe: #11161d;
-  --vt-hover: #1c2129;
-  --vt-accent: #7b93ff;
-  --vt-accent-fg: #0d1117;
-  --vt-selected: #1b2440;
-  --vt-range: rgb(123 147 255 / 0.16);
-  --vt-focus: #7b93ff;
-  --vt-danger: #ff7b72;
-  --vt-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+  color-scheme: only dark;
 }
 
 /* Right to left, a collapsed row's chevron points into the row, at the reader's next column. */
@@ -133,6 +103,11 @@
 .vt-scroll {
   overflow: auto;
   max-height: var(--vt-max-height, none);
+}
+
+.vt-scroll[tabindex]:focus-visible {
+  outline: 2px solid var(--vt-focus);
+  outline-offset: -2px;
 }
 
 .vt-surface[data-virtual] {
@@ -224,6 +199,33 @@
   width: 2px;
 }
 .vt-table [data-column-resizer]:focus-visible {
+  outline: 2px solid var(--vt-focus);
+  outline-offset: -2px;
+}
+
+.vt-table [data-column-width] {
+  margin-block-start: 0.125rem;
+}
+
+.vt-table [data-column-width] summary {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  color: var(--vt-fg);
+  cursor: pointer;
+}
+
+.vt-table [data-column-width] input {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 6rem;
+  max-inline-size: 100%;
+  min-block-size: 24px;
+  font: inherit;
+}
+
+.vt-table [data-column-width] :is(summary, input):focus-visible {
   outline: 2px solid var(--vt-focus);
   outline-offset: -2px;
 }
@@ -380,6 +382,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  min-block-size: 24px;
   padding: 0;
   font: inherit;
   color: inherit;
@@ -650,8 +653,16 @@
 /* Spreadsheet grid */
 
 .vt-grid {
-  outline: none;
   user-select: none;
+}
+
+.vt-grid:focus-visible:has(td[data-focused]) {
+  outline: none;
+}
+
+.vt-grid:focus-visible:not(:has(td[data-focused])) {
+  outline: 2px solid var(--vt-focus);
+  outline-offset: -2px;
 }
 
 .vt-grid td,
@@ -675,11 +686,19 @@
 }
 
 .vt-grid td[data-focused] {
-  box-shadow: inset 0 0 0 2px var(--vt-focus);
+  outline: 2px solid var(--vt-focus);
+  outline-offset: -2px;
 }
 
 .vt-grid:not(:focus-within) td[data-focused] {
-  box-shadow: inset 0 0 0 2px var(--vt-border);
+  outline-color: var(--vt-border);
+}
+
+@media (forced-colors: active) {
+  .vt-grid:focus-visible:not(:has(td[data-focused])),
+  .vt-grid:focus-within td[data-focused] {
+    outline-color: Highlight;
+  }
 }
 
 .vt-grid td[data-readonly] {
@@ -783,6 +802,9 @@
 }
 .vt-row-actions button,
 .vt-row-actions summary {
+  box-sizing: border-box;
+  min-inline-size: 24px;
+  min-block-size: 24px;
   padding: 0.3rem 0.5rem;
   border: 1px solid var(--vt-border);
   border-radius: 4px;

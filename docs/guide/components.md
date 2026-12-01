@@ -67,6 +67,10 @@ mode are creation options. See [expansion](/guide/expansion) and [trees](/guide/
 The `expanded` slot receives `{ row, rowIndex }`; `v-model:expanded` accepts readonly row keys or
 `true`. `expand` / `collapse` events receive `(item, row)`.
 
+When a page displays detail rows, accessible row counts and indices include those rows. Grid
+navigation and clipboard ranges still address the data rows. Give `VueyeTable` a `caption` to
+name both the table and its keyboard-focusable region when it overflows.
+
 Choose `source` or `load-more`; both full components accept them and show loaded counts and retry controls. They default to no pagination with either option. Supply explicit columns for an empty initial dataset. See [Vue sources and cursor loading](/guide/streaming#manage-a-source-in-vue).
 
 `virtual`, `height`, `row-height`, `overscan`, `paginate`, and `virtual-columns`/`column-width` are described in the [virtualization guide](/guide/virtualization#component-props). Virtualization is opt-in; full virtual tables default to no paging and a sticky header. Its renderer options are creation options, while data and state stay reactive.
@@ -117,6 +121,9 @@ const exportCsv = () => orders.value?.table.exportRows({ format: "csv" });
 ## `<VueyeGrid>`
 
 Use `label` for the grid's accessible name and `aria-describedby` to reference keyboard instructions or other help. `VueyeGrid` and `VtGrid` forward this description to the focusable grid element.
+
+Sort buttons keep the column name as their accessible name. The primary header exposes `aria-sort`,
+and the table or grid's accessible description lists the sort columns in order.
 
 An editable spreadsheet over an array. It accepts the props of `<VueyeTable>` for columns, keys,
 surface, and state, with these differences:

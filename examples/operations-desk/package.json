@@ -16,15 +16,15 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@vueye-table/core": "3.0.0-rc.1",
-    "@vueye-table/headless": "3.0.0-rc.1",
-    "@vueye-table/nuxt": "3.0.0-rc.1",
-    "@vueye-table/styled": "3.0.0-rc.1",
-    "@vueye-table/vue": "3.0.0-rc.1",
+    "@vueye-table/core": "3.0.0-rc.2",
+    "@vueye-table/headless": "3.0.0-rc.2",
+    "@vueye-table/nuxt": "3.0.0-rc.2",
+    "@vueye-table/styled": "3.0.0-rc.2",
+    "@vueye-table/vue": "3.0.0-rc.2",
     "h3": "1.15.11",
     "nuxt": "4.6.4",
     "vue": "3.5.43",
-    "vueye-table": "3.0.0-rc.1"
+    "vueye-table": "3.0.0-rc.2"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

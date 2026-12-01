@@ -41,6 +41,8 @@ describe("DataGridRoot", () => {
     expect(grid.attributes("aria-label")).toBe("People");
     expect(wrapper.findAll("[role=gridcell]")).toHaveLength(9);
     expect(wrapper.findAll("[role=gridcell]")[2]?.attributes("aria-readonly")).toBe("true");
+    await grid.trigger("focus");
+    expect(grid.attributes("aria-activedescendant")).toMatch(/-r0-c0$/u);
     await grid.trigger("keydown", { key: "ArrowDown" });
     const active = grid.attributes("aria-activedescendant");
     expect(active).toMatch(/-r1-c0$/u);

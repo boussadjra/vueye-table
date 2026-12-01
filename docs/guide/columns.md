@@ -125,7 +125,8 @@ Columns with `resizable: false` have no handle. Defaults keep resize UI off.
 Drag an edge to preview its width; release commits one `resizeColumn` operation and one model
 update. Cancellation, lost capture, Escape, and replacing the columns discard the preview. Arrow
 keys change by 10 pixels, Shift by 50, Home reaches the minimum, End reaches a defined maximum,
-and Enter or double-click resets. Left/right follow the host's `dir` attribute. Unsized resizable
+and Enter or double-click resets. Open the width control in the header to enter a width in pixels
+with a click or tap. Left/right follow the host's `dir` attribute. Unsized resizable
 columns begin at 120px, constrained by their limits. Widths are positive (minimum 1px).
 
 Both full components accept `v-model:column-sizing` and `v-model:column-pinning` without emitting

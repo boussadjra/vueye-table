@@ -254,15 +254,31 @@ an explicit workspace override; its types, seven tests and production build pass
 **12/12 accessibility cases passed** across all three engines and both themes. Candidate captures
 identify that override visibly. They do not certify the immutable published RC.1 distribution.
 
-The main consumer remains on exact npm RC.1 packages. `pnpm test:a11y` intentionally continues to
-report the published blockers until its pins are upgraded to a release containing the correction.
-The patch is recorded in `.changeset/rc-accessible-sort-loading.md`; a new RC and published-package
-retest are needed before promoting this candidate to stable.
+The main consumer still pinned RC.1 during this run, so its published-package audit continued to
+report both blockers. RC.2 ships the correction recorded in `.changeset/rc-accessible-sort-loading.md`.
 
 ### Separate WCAG 2.2 target-size investigation
 
 An exploratory WCAG 2.2 scan flagged a row-action summary partially covered by the sticky bottom
 reference row in the virtual layout table: its unobscured fragment was about 69.4 by 10.4 pixels.
-This is an **unresolved separate investigation**, not a passed check. Inspect target size and spacing
-at that sticky intersection, including after scrolling/focusing the affected action. The repeated
-automated gate above covers WCAG 2.1 AA rules and does not resolve or establish WCAG 2.2 conformance.
+The automated gate above covers WCAG 2.1 AA rules. This sticky intersection is tracked separately
+from the sort-name and contrast findings.
+
+## Published RC.2 acceptance
+
+2026-12-01 on Windows with Node 24.22.1 and Playwright 1.64.0. All six dependencies resolved to
+the exact npm `3.0.0-rc.2` packages. The example used its own lockfile, published dependencies,
+and temporary databases for HTTP and browser tests.
+
+| Check                                                              | Result                                                                                                      |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Nuxt production build, application and dependency regression tests | Build passed, 10/10 tests passed                                                                            |
+| HTTP acceptance                                                    | Passed across all five SSR routes, including save and recovery, cursor and lazy loading, and stream cleanup |
+| Browser interactions                                               | 54/54 passed with zero retries in Chromium 156, Firefox 157, and WebKit 27.2                                |
+| Automated WCAG 2.1 AA audit                                        | 12/12 passed across the three engines in light and dark modes                                               |
+
+The published retest confirms the earlier sort-name and loading-contrast corrections. A separate
+browser fixture loaded the current workspace source and recreated the sticky intersection. In all
+three engines, focusing the affected row action increased its unobscured height from about 10 px
+to at least 26 px with the measured scroll padding. That geometry check is scoped to keyboard focus
+in the fixture. Manual screen-reader, native-device, and broader WCAG 2.2 acceptance remain open.

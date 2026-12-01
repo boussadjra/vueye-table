@@ -1,5 +1,5 @@
 import { mount } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createSSRApp, defineComponent, h, nextTick, shallowRef } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { VueyeTable, VueyeGrid, type VueyeTableExposed, type TableState } from "vueye-table";
@@ -29,6 +29,25 @@ const props = {
 };
 
 describe("grouped and pinned component rows", () => {
+  it("reserves the measured space occupied by sticky rows around the scroll viewport", async () => {
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
+      function (this: HTMLElement) {
+        const height = this.matches("thead")
+          ? 31
+          : this.matches('[data-row-region="top"] tr')
+            ? 44
+            : 53;
+        return new DOMRect(0, 0, 400, height);
+      },
+    );
+    const wrapper = mount(VueyeTable, { props: { ...props, virtual: true, caption: "Inventory" } });
+    await nextTick();
+    const { style } = wrapper.get<HTMLElement>(".vt-scroll").element;
+    expect(style.scrollPaddingBlockStart).toBe("75px");
+    expect(style.scrollPaddingBlockEnd).toBe("53px");
+    wrapper.unmount();
+  });
+
   it.each([
     ["table", VueyeTable],
     ["grid", VueyeGrid],

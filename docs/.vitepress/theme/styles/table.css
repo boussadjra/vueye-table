@@ -1,7 +1,6 @@
 /*
  * The vueye-table styled theme, re-skinned for this site through its public custom properties.
- * The site's light and dark switch decides, so the color rules out-rank the theme's own
- * prefers-color-scheme and data-vt-theme rules. A demo can recolor its tables by setting
+ * The site's light and dark switch controls the theme tokens. A demo can recolor its tables by setting
  * --vy-accent-light, --vy-accent-dark, --vy-focus-light, and --vy-focus-dark on any ancestor, which
  * keeps the choice of theme in CSS, where the server-rendered page already knows it.
  */
@@ -14,6 +13,7 @@ html :is(.vt-surface, .vt-theme) {
 
 /* :not(.dark) keeps a light site light when the operating system prefers dark. */
 html:not(.dark) :is(.vt-surface, .vt-theme) {
+  color-scheme: light;
   --vt-bg: #ffffff;
   --vt-fg: #14121c;
   --vt-muted: #6a6780;
@@ -31,6 +31,7 @@ html:not(.dark) :is(.vt-surface, .vt-theme) {
 }
 
 html.dark :is(.vt-surface, .vt-theme) {
+  color-scheme: dark;
   --vt-bg: #0f0e18;
   --vt-fg: #edecf6;
   --vt-muted: #9a97ae;

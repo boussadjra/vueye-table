@@ -119,20 +119,21 @@ function scroller(
     readonly virtual: boolean | object;
     readonly height: string | undefined;
     readonly rowHeight: number;
+    readonly stickyHeader: boolean;
   },
   children: VNode[],
 ): VNode {
-  return props.virtual
-    ? h(
-        DataTableViewport,
-        {
-          class: "vt-scroll",
-          height: props.height ?? "24rem",
-          style: { "--vt-row-height": `${props.rowHeight}px` },
-        },
-        { default: () => children },
-      )
-    : h("div", { class: "vt-scroll" }, children);
+  return h(
+    DataTableViewport,
+    {
+      class: "vt-scroll",
+      virtual: !!props.virtual,
+      stickyHeader: props.stickyHeader || !!props.virtual,
+      height: props.height ?? "24rem",
+      style: props.virtual ? { "--vt-row-height": `${props.rowHeight}px` } : undefined,
+    },
+    { default: () => children },
+  );
 }
 
 /** An arrow showing a column's sort direction and, in a multi-column sort, its priority. */
@@ -142,12 +143,20 @@ export const VtSortIndicator = defineComponent({
   setup(props) {
     const table = injectDataTable("<VtSortIndicator>");
     return () =>
-      h("span", { class: "vt-sort-indicator", "data-active": props.sort ? "" : undefined }, [
-        icon(!props.sort ? "sortNone" : props.sort.direction === "asc" ? "sortAsc" : "sortDesc"),
-        props.sort && table.state.sorting.length > 1
-          ? h("span", { class: "vt-sort-priority" }, String(props.sort.priority + 1))
-          : null,
-      ]);
+      h(
+        "span",
+        {
+          class: "vt-sort-indicator",
+          "aria-hidden": "true",
+          "data-active": props.sort ? "" : undefined,
+        },
+        [
+          icon(!props.sort ? "sortNone" : props.sort.direction === "asc" ? "sortAsc" : "sortDesc"),
+          props.sort && table.state.sorting.length > 1
+            ? h("span", { class: "vt-sort-priority" }, String(props.sort.priority + 1))
+            : null,
+        ],
+      );
   },
 });
 
@@ -728,17 +737,12 @@ export const VtGrid = defineComponent({
                     column.header,
                   ];
                   if (!column.sortable) return content;
-                  const next = !sort
-                    ? "ascending"
-                    : sort.direction === "asc"
-                      ? "descending"
-                      : "unsorted";
                   return h(
                     DataTableSortButton,
                     {
                       column,
                       class: "vt-sort-button",
-                      "aria-label": locale().messages.sortBy(`${letter} ${column.header}`, next),
+                      "aria-label": `${letter} ${column.header}`,
                     },
                     {
                       default: () => content,

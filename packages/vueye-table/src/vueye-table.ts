@@ -55,6 +55,7 @@ import {
   defineComponent,
   h,
   mergeProps,
+  useId,
   type PropType,
   type SlotsType,
   type VNodeChild,
@@ -378,9 +379,10 @@ export const VueyeTable = defineComponent({
       };
     };
 
+    const captionId = `vt-caption-${useId()}`;
     const tableContent = (): VNodeChild => {
       const children = () => [
-        props.caption ? h(DataTableCaption, () => props.caption) : null,
+        props.caption ? h(DataTableCaption, { id: captionId }, () => props.caption) : null,
         h(VtHeader, null, headerSlots()),
         h(
           DataTableBody,
@@ -401,61 +403,42 @@ export const VueyeTable = defineComponent({
           },
         ),
       ];
-      return props.virtual
-        ? h(
-            DataTableViewport,
+      return h(
+        DataTableViewport,
+        {
+          class: "vt-scroll",
+          virtual: !!props.virtual,
+          stickyHeader: props.stickyHeader || !!props.virtual,
+          height: props.height ?? "24rem",
+          scrollLabel: props.caption ? undefined : locale().messages.tableViewport,
+          scrollLabelledby: props.caption ? captionId : undefined,
+          style: props.virtual ? { "--vt-row-height": `${props.rowHeight}px` } : undefined,
+        },
+        () =>
+          h(
+            DataTableRoot,
             {
-              class: "vt-scroll",
-              height: props.height ?? "24rem",
-              style: { "--vt-row-height": `${props.rowHeight}px` },
+              table,
+              class: "vt-table",
+              leadingColumns: leadingColumns(),
+              leadingColumnWidths: [
+                ...(hasActions() ? [120] : []),
+                ...(hasDetails() ? [44] : []),
+                ...(selectable() ? [44] : []),
+              ],
+              resizableColumns: props.resizableColumns,
+              aggregatePosition: props.aggregatePosition,
+              virtual: props.virtual,
+              virtualColumns: !!props.virtual && props.virtualColumns,
+              rowHeight: props.rowHeight,
+              overscan: props.overscan,
+              treeColumn: props.treeColumn,
+              keepAliveDetail: props.keepAliveDetail,
+              "aria-busy": busy() ? "true" : undefined,
             },
-            {
-              default: () =>
-                h(
-                  DataTableRoot,
-                  {
-                    table,
-                    class: "vt-table",
-                    leadingColumns: leadingColumns(),
-                    leadingColumnWidths: [
-                      ...(hasActions() ? [120] : []),
-                      ...(hasDetails() ? [44] : []),
-                      ...(selectable() ? [44] : []),
-                    ],
-                    resizableColumns: props.resizableColumns,
-                    aggregatePosition: props.aggregatePosition,
-                    virtual: props.virtual,
-                    virtualColumns: props.virtualColumns,
-                    rowHeight: props.rowHeight,
-                    overscan: props.overscan,
-                    treeColumn: props.treeColumn,
-                    keepAliveDetail: props.keepAliveDetail,
-                  },
-                  children,
-                ),
-            },
-          )
-        : h("div", { class: "vt-scroll" }, [
-            h(
-              DataTableRoot,
-              {
-                table,
-                treeColumn: props.treeColumn,
-                keepAliveDetail: props.keepAliveDetail,
-                class: "vt-table",
-                leadingColumns: leadingColumns(),
-                leadingColumnWidths: [
-                  ...(hasActions() ? [120] : []),
-                  ...(hasDetails() ? [44] : []),
-                  ...(selectable() ? [44] : []),
-                ],
-                resizableColumns: props.resizableColumns,
-                aggregatePosition: props.aggregatePosition,
-                "aria-busy": busy() ? "true" : undefined,
-              },
-              children,
-            ),
-          ]);
+            children,
+          ),
+      );
     };
 
     const surface = () =>

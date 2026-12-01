@@ -18,13 +18,14 @@ import {
   onScopeDispose,
   provide,
   shallowRef,
+  watchEffect,
   type InjectionKey,
   type PropType,
   type SlotsType,
   type VNode,
 } from "vue";
 
-import { rowProp } from "./shared";
+import { rowProp, viewportRowsKey } from "./shared";
 
 export const groupingProps = {
   aggregatePosition: { type: String as PropType<"group" | "footer">, default: "group" },
@@ -72,7 +73,12 @@ export function provideRowLayout(
   let head: Element | null = null;
   let observer: ResizeObserver | undefined;
   const plan = computed(() => {
-    if (!table.grouped && table.topRows.length === 0 && table.bottomRows.length === 0)
+    const structured =
+      table.grouped ||
+      table.topRows.length > 0 ||
+      table.bottomRows.length > 0 ||
+      table.renderItems.length > table.rows.length;
+    if (!structured)
       return {
         items: table.renderItems as readonly TableRenderItem<unknown>[],
         footers: new Map<RowKey, TableGroup>(),
@@ -103,7 +109,6 @@ export function provideRowLayout(
       items.push(item);
     }
     while (stack.length) appendFooter();
-    const structured = table.grouped || table.topRows.length > 0 || table.bottomRows.length > 0;
     const indices = new Map<RowKey, number>();
     table.topRows.forEach((row, index) => indices.set(getRowItemKey(row.key), index + 2));
     items.forEach((item, index) => indices.set(item.key, table.topRows.length + index + 2));
@@ -221,6 +226,19 @@ export function provideRowLayout(
         : undefined;
     },
   };
+  const viewportRows = inject(viewportRowsKey, undefined);
+  if (viewportRows) {
+    watchEffect(() => {
+      viewportRows.value = {
+        header: layout.headerHeight,
+        top: layout.topHeight,
+        bottom: layout.bottomHeight,
+      };
+    });
+    onScopeDispose(() => {
+      viewportRows.value = { header: 0, top: 0, bottom: 0 };
+    });
+  }
   provide(layoutKey, layout);
   return layout;
 }
@@ -235,10 +253,17 @@ export const DataTablePinnedRow = defineComponent({
     const instance = getCurrentInstance();
     let current: Element | undefined;
     const register = (): void => {
-      const target = instance?.subTree.el as Element | null | undefined;
-      if (target && "getBoundingClientRect" in target) {
-        current = target;
-        layout?.register(props.row.key, target);
+      const subtree = instance?.subTree;
+      const end = subtree?.anchor as Node | null | undefined;
+      let target = subtree?.el as Node | null | undefined;
+      // A composed row slot may wrap the row in a fragment with text anchors.
+      while (target && target !== end) {
+        if (target.nodeType === 1) {
+          current = target as Element;
+          layout?.register(props.row.key, current);
+          return;
+        }
+        target = end ? target.nextSibling : undefined;
       }
     };
     onMounted(register);

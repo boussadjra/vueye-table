@@ -4,6 +4,7 @@ aside: false
 
 <script setup lang="ts">
 import FinancialReport from "../.vitepress/theme/examples/financial-report/FinancialReport.vue";
+import reportSource from "../.vitepress/theme/examples/financial-report/FinancialReport.vue?url&no-inline";
 </script>
 
 # Financial report
@@ -86,6 +87,4 @@ Keep native grouping disabled for that composition and own the structural markup
 controls, counts and aggregation policy. The built-in model is preferable when grouping must
 participate in selection, expansion, pagination, editing or streaming.
 
-::: details Runnable report source
-<<< ../.vitepress/theme/examples/financial-report/FinancialReport.vue
-:::
+<a :href="reportSource" download="FinancialReport.vue">Download FinancialReport.vue</a>

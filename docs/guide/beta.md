@@ -25,6 +25,9 @@ The packages use ESM. Import `vueye-table/style.css` for full or styled componen
 module adds the stylesheet itself. See [getting started](/guide/getting-started) and
 [Nuxt](/guide/nuxt) for complete setup.
 
+The browser support floor for the source packages is [Baseline 2024](https://web.dev/baseline/2024).
+Use a browser that supports `Array.prototype.toSorted()` and CSS `light-dark()`.
+
 Version 2 applications need the [2.x migration guide](/guide/upgrading-from-2). In particular,
 column definitions, selected row keys, slot scopes and immutable data updates changed in 3.0.
 Changing the dependency version alone does not migrate those contracts.
@@ -40,7 +43,9 @@ prerelease before stable 3.0.
 The Windows Operations Desk consumer retest passed 54 functional cases across Chromium, Firefox
 and WebKit against published RC.1 packages. A scoped NVDA/Edge session covered separator values,
 group disclosure states and pinned grid coordinates. Automated accessibility checks found
-spreadsheet sort-name and loading-contrast blockers; their corrections remain unpublished.
+spreadsheet sort-name and loading-contrast blockers. RC.2 includes both corrections.
+The published RC.2 retest passed 54 browser interaction cases and all 12 automated WCAG 2.1 AA
+cases across the same three browser engines on Windows.
 See the [current acceptance record](https://github.com/boussadjra/vueye-table/blob/main/examples/operations-desk/ACCEPTANCE.md).
 The earlier beta.1 browser record below does not certify RC.1.
 

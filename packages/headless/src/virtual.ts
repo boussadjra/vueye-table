@@ -11,6 +11,8 @@ import {
 import {
   computed,
   onMounted,
+  onUpdated,
+  onScopeDispose,
   watch,
   defineComponent,
   h,
@@ -26,7 +28,7 @@ import {
 } from "vue";
 
 import { injectRowLayout } from "./row-layout";
-import { asProp } from "./shared";
+import { asProp, viewportRowsKey } from "./shared";
 
 export interface ComponentVirtualOptions {
   readonly rowHeight?: number | ((index: number) => number) | undefined;
@@ -81,21 +83,77 @@ export function injectVirtual(): ComponentVirtualBinding | undefined {
 export const DataTableViewport = defineComponent({
   name: "DataTableViewport",
   slots: Object as SlotsType<{ default?: () => VNode[] }>,
-  props: { as: asProp("div"), height: { type: String, default: "24rem" } },
+  props: {
+    as: asProp("div"),
+    height: { type: String, default: "24rem" },
+    virtual: { type: Boolean, default: true },
+    stickyHeader: { type: Boolean, default: false },
+    scrollLabel: { type: String as PropType<string | undefined>, default: undefined },
+    scrollLabelledby: { type: String as PropType<string | undefined>, default: undefined },
+  },
   setup(props, { slots, expose }) {
     const element = shallowRef<HTMLElement | null>(null);
+    const rows = shallowRef({ header: 0, top: 0, bottom: 0 });
+    const overflow = shallowRef(false);
+    let observer: ResizeObserver | undefined;
+    let content: Element | null = null;
+    const named = () => !!(props.scrollLabel || props.scrollLabelledby);
+    const measure = (): void => {
+      const target = element.value;
+      if (!target || !named()) return;
+      const nextContent = target.firstElementChild;
+      if (content !== nextContent) {
+        if (content) observer?.unobserve(content);
+        if (nextContent) observer?.observe(nextContent);
+        content = nextContent;
+      }
+      overflow.value =
+        target.scrollWidth > target.clientWidth || target.scrollHeight > target.clientHeight;
+    };
     provide(viewportKey, element);
+    provide(viewportRowsKey, rows);
     expose({ element });
-    return () =>
-      h(
+    watch(
+      [element, named],
+      ([target, track]) => {
+        observer?.disconnect();
+        observer = undefined;
+        content = null;
+        const Observer = target?.ownerDocument.defaultView?.ResizeObserver;
+        if (target && Observer && track) {
+          observer = new Observer(measure);
+          observer.observe(target);
+        }
+        measure();
+      },
+      { flush: "post" },
+    );
+    onUpdated(measure);
+    onScopeDispose(() => observer?.disconnect());
+    return () => {
+      const focusable = named() && overflow.value;
+      const { top, bottom, header } = rows.value;
+      const stickyHeader = props.stickyHeader || top > 0 || bottom > 0;
+      return h(
         props.as,
         {
           ref: element,
-          "data-virtual-viewport": "",
-          style: { height: props.height, overflow: "auto", overflowAnchor: "none" },
+          "data-virtual-viewport": props.virtual ? "" : undefined,
+          role: focusable ? "region" : undefined,
+          tabindex: focusable ? 0 : undefined,
+          "aria-label": focusable ? props.scrollLabel : undefined,
+          "aria-labelledby": focusable ? props.scrollLabelledby : undefined,
+          style: {
+            ...(props.virtual
+              ? { height: props.height, overflow: "auto", overflowAnchor: "none" }
+              : {}),
+            scrollPaddingBlockStart: `${Math.ceil(top + (stickyHeader ? header : 0))}px`,
+            scrollPaddingBlockEnd: `${Math.ceil(bottom)}px`,
+          },
         },
         slots.default?.(),
       );
+    };
   },
 });
 

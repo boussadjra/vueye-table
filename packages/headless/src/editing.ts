@@ -412,6 +412,11 @@ export const DataTableRowActions = defineComponent({
           role: "group",
           "aria-label": messages.rowActionsFor(rowName),
           "aria-busy": draft?.pending ? "true" : undefined,
+          onFocusin: (event: FocusEvent) => {
+            const control = event.target as HTMLElement | null;
+            if (!control?.closest("[data-row-pinned]"))
+              control?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+          },
         },
         [
           ...(context?.mode === "row" && props.editable

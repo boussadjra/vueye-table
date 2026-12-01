@@ -5,6 +5,7 @@ import {
   provideDataGrid,
   provideDataTable,
   useDataGrid,
+  useTableLocale,
   type DataGridBinding,
   type AnyDataTableBinding,
   type DataTableBinding,
@@ -67,6 +68,7 @@ import {
   provideColumnOffset,
   injectColumnOffset,
   directionOf,
+  sortDescription,
 } from "./shared";
 import { columnStyle, DataTableHeader } from "./table";
 import {
@@ -137,9 +139,21 @@ export const DataGridRoot = defineComponent({
     provideDataGrid(grid);
     provideHierarchy(props.table, props);
     const element = ref<HTMLElement>();
+    const locale = useTableLocale();
     const layout = provideColumnLayout(props.table, props, () => element.value);
     const rowLayout = provideRowLayout(props.table, props, () => element.value);
     const id = `vt-grid-${useId()}`;
+    const focusFirstCell = (): void => {
+      if (!grid.selection && !grid.editor) grid.focusCell({ row: 0, column: 0 });
+    };
+    watch(
+      [() => props.table.gridRows.length, () => props.table.columns.length],
+      () => {
+        const target = element.value;
+        if (target && target.ownerDocument.activeElement === target) focusFirstCell();
+      },
+      { flush: "post" },
+    );
     const focus = (): void => {
       void nextTick(() => {
         if (!grid.editor) element.value?.focus({ preventScroll: true });
@@ -246,6 +260,7 @@ export const DataGridRoot = defineComponent({
           role: props.table.tree || props.table.grouped ? "treegrid" : "grid",
           tabindex: 0,
           "aria-label": props.label,
+          "aria-description": sortDescription(props.table, locale().messages.sortOrder),
           "aria-multiselectable": "true",
           "aria-rowcount":
             rowLayout.count ??
@@ -266,6 +281,9 @@ export const DataGridRoot = defineComponent({
             focusPosition && !grid.editor
               ? cellId(id, focusPosition.row, focusPosition.column)
               : undefined,
+          onFocus: (event: FocusEvent) => {
+            if (event.target === element.value) focusFirstCell();
+          },
           onKeydown,
           onCopy: (event: ClipboardEvent) => onCopy(event),
           onCut: (event: ClipboardEvent) => onCopy(event, true),
@@ -376,6 +394,7 @@ export const DataGridBody = defineComponent({
               rows.map((row, index) => {
                 const rowIndex =
                   side === "top" ? index : table.topRows.length + table.rows.length + index;
+                const presentationIndex = rowLayout?.index(row.key);
                 return h(
                   DataTablePinnedRow,
                   { key: row.key, row, side },
@@ -387,9 +406,9 @@ export const DataGridBody = defineComponent({
                           role: "row",
                           "data-key": String(row.key),
                           "data-dirty": flag(row.isDirty),
-                          "aria-rowindex": rowLayout?.index(row.key),
+                          "aria-rowindex": presentationIndex,
                           "aria-level": rowLayout?.level(row.key),
-                          ...hierarchyRowAttrs(table, row, hierarchy),
+                          ...hierarchyRowAttrs(table, row, hierarchy, presentationIndex),
                         }),
                         [
                           slots.rowHeader?.({ row, index: rowIndex }),
@@ -461,6 +480,7 @@ export const DataGridBody = defineComponent({
                 if (item.renderItem.kind !== "row")
                   return details.render(item.renderItem.row, item.renderItem.rowIndex);
                 const { row, rowIndex } = item.renderItem;
+                const presentationIndex = rowLayout?.index(row.key);
                 const columns = renderColumns(
                   table.columns,
                   binding,
@@ -477,11 +497,11 @@ export const DataGridBody = defineComponent({
                   mergeProps(rowAttributes(props.rowAttrs, row), {
                     key: item.key,
                     role: "row",
-                    "aria-rowindex": rowLayout?.index(row.key) ?? table.pageStart + rowIndex + 1,
+                    "aria-rowindex": presentationIndex ?? table.pageStart + rowIndex + 1,
                     "aria-level": rowLayout?.level(row.key),
                     "data-key": String(row.key),
                     "data-dirty": flag(row.isDirty),
-                    ...hierarchyRowAttrs(table, row, hierarchy),
+                    ...hierarchyRowAttrs(table, row, hierarchy, presentationIndex),
                     "data-virtual-row": "",
                     ref: (target: Element | ComponentPublicInstance | null) =>
                       binding.rows.measureElement(target, item.key),
@@ -534,16 +554,17 @@ export const DataGridBody = defineComponent({
               ? details.render(item.row, item.rowIndex)
               : (() => {
                   const { row, rowIndex } = item;
+                  const presentationIndex = rowLayout?.index(row.key);
                   return h(
                     "tr",
                     mergeProps(rowAttributes(props.rowAttrs, row), {
                       key: item.key,
                       role: "row",
-                      "aria-rowindex": rowLayout?.index(row.key) ?? rowIndex + 2,
+                      "aria-rowindex": presentationIndex ?? rowIndex + 2,
                       "aria-level": rowLayout?.level(row.key),
                       "data-key": String(row.key),
                       "data-dirty": flag(row.isDirty),
-                      ...hierarchyRowAttrs(table, row, hierarchy),
+                      ...hierarchyRowAttrs(table, row, hierarchy, presentationIndex),
                     }),
                     [
                       slots.rowHeader?.({ row, index: rowIndex }),

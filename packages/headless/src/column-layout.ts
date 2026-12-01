@@ -3,6 +3,7 @@ import { injectDataTable, useTableLocale, type AnyDataTableBinding } from "@vuey
 import {
   computed,
   defineComponent,
+  Fragment,
   h,
   mergeProps,
   inject,
@@ -199,8 +200,9 @@ export const DataTableLeadingCell = defineComponent({
 /** A keyboard-operable separator; pointer movement previews and release commits once. */
 export const DataTableColumnResizer = defineComponent({
   name: "DataTableColumnResizer",
+  inheritAttrs: false,
   props: { column: { type: Object as PropType<TableColumn<any> | undefined>, default: undefined } },
-  setup(props) {
+  setup(props, { attrs }) {
     const table = injectDataTable("<DataTableColumnResizer>");
     const header = inject(headerKey, undefined);
     const layout = injectColumnLayout();
@@ -247,80 +249,118 @@ export const DataTableColumnResizer = defineComponent({
     return () => {
       const current = column();
       if (!current?.resizable) return null;
-      return h("span", {
-        role: "separator",
-        tabindex: 0,
-        "aria-orientation": "vertical",
-        "aria-label": locale().messages.resizeColumn(current.header),
-        "aria-description": locale().messages.resizeColumnHelp,
-        "aria-valuenow": preview.value ?? currentWidth(current),
-        "aria-valuemin": Math.max(1, current.minWidth ?? 1),
-        "aria-valuemax":
-          current.maxWidth === undefined
-            ? undefined
-            : Math.max(1, current.minWidth ?? 1, current.maxWidth),
-        "data-column-resizer": "",
-        "data-resizing": flag(preview.value !== undefined),
-        style: { touchAction: "none", cursor: "col-resize", userSelect: "none" },
-        onClick: (event: MouseEvent) => event.stopPropagation(),
-        onDblclick: (event: MouseEvent) => {
-          event.stopPropagation();
-          stop();
-          table.resetColumnSize(current.id);
-        },
-        onPointerdown: (event: PointerEvent) => {
-          if (event.button !== 0 || drag || !layout) return;
-          const target = event.currentTarget as HTMLElement;
-          target.focus({ preventScroll: true });
-          target.setPointerCapture?.(event.pointerId);
-          event.preventDefault();
-          event.stopPropagation();
-          drag = {
-            target,
-            pointer: event.pointerId,
-            x: event.clientX,
-            width: currentWidth(current),
-            column: current,
-            sign: directionOf(target) === "rtl" ? -1 : 1,
-          };
-          preview.value = drag.width;
-        },
-        onPointermove: move,
-        onPointerup: (event: PointerEvent) => {
-          if (drag?.pointer === event.pointerId) {
-            move(event);
-            stop(true);
-          }
-        },
-        onPointercancel: (event: PointerEvent) => {
-          if (drag?.pointer === event.pointerId) stop();
-        },
-        onLostpointercapture: (event: PointerEvent) => {
-          if (drag?.pointer === event.pointerId) stop();
-        },
-        onKeydown: (event: KeyboardEvent) => {
-          if (event.key === "Escape" && drag) {
-            event.preventDefault();
-            event.stopPropagation();
-            stop();
-            return;
-          }
-          if (drag) return;
-          let width: number | undefined;
-          const sign = directionOf(event.currentTarget as Element) === "rtl" ? -1 : 1;
-          if (event.key === "ArrowLeft" || event.key === "ArrowRight")
-            width =
-              currentWidth(current) +
-              (event.key === "ArrowRight" ? 1 : -1) * sign * (event.shiftKey ? 50 : 10);
-          else if (event.key === "Home") width = Math.max(1, current.minWidth ?? 1);
-          else if (event.key === "End") width = current.maxWidth;
-          else if (event.key === "Enter") table.resetColumnSize(current.id);
-          else return;
-          event.preventDefault();
-          event.stopPropagation();
-          if (width !== undefined) table.resizeColumn(current.id, Math.max(1, width));
-        },
-      });
+      const { messages, count } = locale();
+      const width = currentWidth(current);
+      const value = preview.value ?? width;
+      const minimum = Math.max(1, current.minWidth ?? 1);
+      const maximum = Math.max(minimum, current.maxWidth ?? Number.MAX_SAFE_INTEGER, value);
+      const commitWidth = (input: HTMLInputElement): void => {
+        const entered = input.valueAsNumber;
+        const size = Number.isFinite(entered)
+          ? Math.min(maximum, Math.max(minimum, entered))
+          : width;
+        table.resizeColumn(current.id, size);
+        input.value = String(size);
+      };
+      return h(Fragment, [
+        h(
+          "span",
+          mergeProps(
+            {
+              role: "separator",
+              tabindex: 0,
+              "aria-orientation": "vertical",
+              "aria-label": messages.resizeColumn(current.header),
+              "aria-description": messages.resizeColumnHelp,
+              "aria-valuenow": value,
+              "aria-valuetext": `${count(value).text} px`,
+              "aria-valuemin": minimum,
+              "aria-valuemax": maximum,
+              "data-column-resizer": "",
+              "data-resizing": flag(preview.value !== undefined),
+              style: { touchAction: "none", cursor: "col-resize", userSelect: "none" },
+              onClick: (event: MouseEvent) => event.stopPropagation(),
+              onDblclick: (event: MouseEvent) => {
+                event.stopPropagation();
+                stop();
+                table.resetColumnSize(current.id);
+              },
+              onPointerdown: (event: PointerEvent) => {
+                if (event.button !== 0 || drag || !layout) return;
+                const target = event.currentTarget as HTMLElement;
+                target.focus({ preventScroll: true });
+                target.setPointerCapture?.(event.pointerId);
+                event.preventDefault();
+                event.stopPropagation();
+                drag = {
+                  target,
+                  pointer: event.pointerId,
+                  x: event.clientX,
+                  width: currentWidth(current),
+                  column: current,
+                  sign: directionOf(target) === "rtl" ? -1 : 1,
+                };
+                preview.value = drag.width;
+              },
+              onPointermove: move,
+              onPointerup: (event: PointerEvent) => {
+                if (drag?.pointer === event.pointerId) {
+                  move(event);
+                  stop(true);
+                }
+              },
+              onPointercancel: (event: PointerEvent) => {
+                if (drag?.pointer === event.pointerId) stop();
+              },
+              onLostpointercapture: (event: PointerEvent) => {
+                if (drag?.pointer === event.pointerId) stop();
+              },
+              onKeydown: (event: KeyboardEvent) => {
+                if (event.key === "Escape" && drag) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  stop();
+                  return;
+                }
+                if (drag) return;
+                let nextWidth: number | undefined;
+                const sign = directionOf(event.currentTarget as Element) === "rtl" ? -1 : 1;
+                if (event.key === "ArrowLeft" || event.key === "ArrowRight")
+                  nextWidth =
+                    currentWidth(current) +
+                    (event.key === "ArrowRight" ? 1 : -1) * sign * (event.shiftKey ? 50 : 10);
+                else if (event.key === "Home") nextWidth = minimum;
+                else if (event.key === "End") nextWidth = current.maxWidth;
+                else if (event.key === "Enter") table.resetColumnSize(current.id);
+                else return;
+                event.preventDefault();
+                event.stopPropagation();
+                if (nextWidth !== undefined) table.resizeColumn(current.id, Math.max(1, nextWidth));
+              },
+            },
+            attrs,
+          ),
+        ),
+        h("details", { "data-column-width": "" }, [
+          h("summary", { "aria-label": messages.columnWidth(current.header) }, [
+            h("span", { "aria-hidden": "true" }, "↔"),
+          ]),
+          h("input", {
+            type: "number",
+            value: width,
+            min: minimum,
+            max: maximum,
+            step: 1,
+            "aria-label": messages.columnWidth(current.header),
+            onChange: (event: Event) => commitWidth(event.currentTarget as HTMLInputElement),
+            onKeydown: (event: KeyboardEvent) => {
+              if (event.key !== "Enter") return;
+              event.preventDefault();
+              commitWidth(event.currentTarget as HTMLInputElement);
+            },
+          }),
+        ]),
+      ]);
     };
   },
 });

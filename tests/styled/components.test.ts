@@ -121,12 +121,12 @@ describe("VtGrid", () => {
     );
     const button = wrapper.get(".vt-sort-button");
     const heading = table().columns[0]!.header;
-    expect(button.attributes("aria-label")).toBe(`A ${heading}, sort ascending`);
+    expect(button.attributes("aria-label")).toBe(`A ${heading}`);
     await button.trigger("click");
-    expect(button.attributes("aria-label")).toBe(`A ${heading}, sort descending`);
+    expect(button.attributes("aria-label")).toBe(`A ${heading}`);
     table().moveColumn("age", 0);
     await wrapper.vm.$nextTick();
-    expect(wrapper.get(".vt-sort-button").attributes("aria-label")).toBe("A Age, sort ascending");
+    expect(wrapper.get(".vt-sort-button").attributes("aria-label")).toBe("A Age");
   });
 
   it("adds row numbers and column letters", () => {
@@ -163,7 +163,8 @@ describe("style.css", () => {
     const css = readFileSync(resolve("packages/styled/src/style.css"), "utf8");
     expect(css).toContain("--vt-accent:");
     expect(css).toContain('[data-vt-theme="dark"]');
-    expect(css).toContain("prefers-color-scheme: dark");
+    expect(css).toContain("color-scheme: light dark");
+    expect(css).toContain("light-dark(");
     expect(css).toContain("prefers-reduced-motion");
   });
 });

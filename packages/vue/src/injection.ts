@@ -57,13 +57,15 @@ export interface TableLocale {
   readonly count: (value: number) => Count;
 }
 
+type ResolvedTableLocale = TableLocale & { readonly messages: Required<TableMessages> };
+
 /**
  * A getter, so a component reads the current language each time it renders: a host that changes
  * its locale or words re-renders the table in them.
  */
 export const tableLocaleKey: InjectionKey<() => TableLocaleOptions> = Symbol("vueye-table-locale");
 
-const defaultLocale: TableLocale = {
+const defaultLocale: ResolvedTableLocale = {
   locale: undefined,
   messages: defaultTableMessages,
   count: (value) => formatCount(value),
@@ -74,7 +76,7 @@ const defaultLocale: TableLocale = {
  * for whatever these leave out, so an application-wide language (`VueyeTablePlugin`) and a
  * table's own words combine. Returns the combined language, for the providing component itself.
  */
-export function provideTableLocale(options: () => TableLocaleOptions): () => TableLocale {
+export function provideTableLocale(options: () => TableLocaleOptions): () => ResolvedTableLocale {
   const parent = inject(tableLocaleKey, undefined);
   const merged = (): TableLocaleOptions => {
     const own = options();
@@ -102,14 +104,14 @@ function definedMessages(
  * The language provided by an ancestor, or English with the runtime's number format. Call it in
  * `setup` and read the result while rendering.
  */
-export function useTableLocale(): () => TableLocale {
+export function useTableLocale(): () => ResolvedTableLocale {
   const source = inject(tableLocaleKey, undefined);
   return source ? resolveLocale(source) : () => defaultLocale;
 }
 
 /** Resolve options to words and a number format, again only when they change. */
-function resolveLocale(source: () => TableLocaleOptions): () => TableLocale {
-  let cached: { options: TableLocaleOptions; resolved: TableLocale } | undefined;
+function resolveLocale(source: () => TableLocaleOptions): () => ResolvedTableLocale {
+  let cached: { options: TableLocaleOptions; resolved: ResolvedTableLocale } | undefined;
   return () => {
     const options = source();
     if (
@@ -119,7 +121,7 @@ function resolveLocale(source: () => TableLocaleOptions): () => TableLocale {
     )
       return cached.resolved;
     const format = new Intl.NumberFormat(options.locale);
-    const resolved: TableLocale = {
+    const resolved: ResolvedTableLocale = {
       locale: options.locale,
       messages: resolveTableMessages(options.messages),
       count: (value) => ({ value, text: format.format(value) }),
