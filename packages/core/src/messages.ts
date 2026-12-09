@@ -83,6 +83,8 @@ export interface TableMessages {
   readonly tableViewport?: string;
   readonly selectAllRows: string;
   readonly selectRow: (row: { readonly position: Count }) => string;
+  /** The single-selection column's header, read by screen readers only. */
+  readonly selection?: string;
   readonly rowActions: string;
   readonly details: string;
   readonly rowNumber: string;
@@ -171,6 +173,7 @@ export const defaultTableMessages: Required<TableMessages> = Object.freeze({
   tableViewport: "Table scroll area",
   selectAllRows: "Select all rows",
   selectRow: ({ position }: { readonly position: Count }) => `Select row ${position.text}`,
+  selection: "Selection",
   rowActions: "Row actions",
   details: "Details",
   rowNumber: "Row number",

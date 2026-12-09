@@ -81,6 +81,30 @@ describe("component column layout", () => {
     expect(wrapper.get('thead [data-column="name"]').attributes("aria-colindex")).toBe("3");
     wrapper.unmount();
   });
+  it("names the details header with text instead of an aria-label", () => {
+    const wrapper = mount(VueyeTable, {
+      props: { data, columns },
+      slots: { expanded: () => "Details" },
+    });
+    const cell = wrapper.get("thead th.vt-expansion-cell");
+    expect(cell.get(".vt-sr-only").text()).toBe("Details");
+    expect(cell.attributes("aria-label")).toBeUndefined();
+    wrapper.unmount();
+  });
+  it("names the single-selection header with text", () => {
+    const wrapper = mount(VueyeTable, { props: { data, columns, selectable: "single" } });
+    const cell = wrapper.get("thead th.vt-selection-cell");
+    expect(cell.get(".vt-sr-only").text()).toBe("Selection");
+    expect(cell.find("input").exists()).toBe(false);
+    wrapper.unmount();
+  });
+  it("keeps the select-all checkbox as the multiple-selection header", () => {
+    const wrapper = mount(VueyeTable, { props: { data, columns, selectable: true } });
+    const cell = wrapper.get("thead th.vt-selection-cell");
+    expect(cell.find("input[type=checkbox]").exists()).toBe(true);
+    expect(cell.find(".vt-sr-only").exists()).toBe(false);
+    wrapper.unmount();
+  });
   it.each([VueyeTable, VueyeGrid])(
     "keeps resize UI opt-in and preserves configured widths (%s)",
     (component) => {
