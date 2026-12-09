@@ -848,6 +848,15 @@
   background: var(--vt-header-bg);
 }
 
+.vt-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .vt-column-letter {
   display: block;
   font-size: 0.7em;

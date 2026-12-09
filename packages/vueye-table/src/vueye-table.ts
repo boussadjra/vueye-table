@@ -350,14 +350,17 @@ export const VueyeTable = defineComponent({
               )
             : null,
           hasDetails()
-            ? h(DataTableLeadingCell, {
-                as: "th",
-                index: Number(hasActions()),
-                class: "vt-expansion-cell",
-                scope: "col",
-                "aria-colindex": Number(hasActions()) + 1,
-                "aria-label": locale().messages.details,
-              })
+            ? h(
+                DataTableLeadingCell,
+                {
+                  as: "th",
+                  index: Number(hasActions()),
+                  class: "vt-expansion-cell",
+                  scope: "col",
+                  "aria-colindex": Number(hasActions()) + 1,
+                },
+                { default: () => [h("span", { class: "vt-sr-only" }, locale().messages.details)] },
+              )
             : null,
           selectable()
             ? h(

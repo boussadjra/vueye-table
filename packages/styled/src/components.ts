@@ -714,16 +714,24 @@ export const VtGrid = defineComponent({
       h(VtHeader, null, {
         before: () =>
           props.rowNumbers || details() || props.rowActions
-            ? h(DataTableLeadingCell, {
-                as: "th",
-                class: "vt-row-number",
-                "aria-colindex": 1,
-                "aria-label": props.rowActions
-                  ? locale().messages.rowActions
-                  : details()
-                    ? locale().messages.details
-                    : locale().messages.rowNumber,
-              })
+            ? h(
+                DataTableLeadingCell,
+                { as: "th", class: "vt-row-number", "aria-colindex": 1 },
+                {
+                  // Real text, not an aria-label: a column header needs content of its own.
+                  default: () => [
+                    h(
+                      "span",
+                      { class: "vt-sr-only" },
+                      props.rowActions
+                        ? locale().messages.rowActions
+                        : details()
+                          ? locale().messages.details
+                          : locale().messages.rowNumber,
+                    ),
+                  ],
+                },
+              )
             : null,
         ...(props.columnLetters
           ? Object.fromEntries(

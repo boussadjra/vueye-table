@@ -81,6 +81,16 @@ describe("component column layout", () => {
     expect(wrapper.get('thead [data-column="name"]').attributes("aria-colindex")).toBe("3");
     wrapper.unmount();
   });
+  it("names the details header with text instead of an aria-label", () => {
+    const wrapper = mount(VueyeTable, {
+      props: { data, columns },
+      slots: { expanded: () => "Details" },
+    });
+    const cell = wrapper.get("thead th.vt-expansion-cell");
+    expect(cell.get(".vt-sr-only").text()).toBe("Details");
+    expect(cell.attributes("aria-label")).toBeUndefined();
+    wrapper.unmount();
+  });
   it.each([VueyeTable, VueyeGrid])(
     "keeps resize UI opt-in and preserves configured widths (%s)",
     (component) => {

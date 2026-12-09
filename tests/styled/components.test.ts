@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { mount } from "@vue/test-utils";
+import { defaultTableMessages as defaultMessages } from "@vueye-table/core";
 import {
   icon,
   VtColumnVisibility,
@@ -144,6 +145,20 @@ describe("VtGrid", () => {
       "2",
       "3",
     ]);
+  });
+
+  it.each([
+    ["rowNumber", {}, {}],
+    ["rowActions", { rowActions: true }, {}],
+    ["details", {}, { expanded: () => "more" }],
+  ] as const)("names the leading header cell with %s text", (message, extra, slots) => {
+    const { wrapper } = mountWithTable<Person>(options, (t) =>
+      h(VtGrid, { table: t, ...extra }, slots),
+    );
+    const cell = wrapper.get("thead th.vt-row-number");
+    expect(cell.text()).toBe(defaultMessages[message]);
+    expect(cell.get(".vt-sr-only").text()).toBe(defaultMessages[message]);
+    expect(cell.attributes("aria-label")).toBeUndefined();
   });
 
   it("can drop row numbers or render its own content", () => {
