@@ -374,7 +374,9 @@ export const VueyeTable = defineComponent({
                 },
                 {
                   default: () =>
-                    selectionMode.value === "multiple" ? [h(DataTableSelectAll)] : [],
+                    selectionMode.value === "multiple"
+                      ? [h(DataTableSelectAll)]
+                      : [h("span", { class: "vt-sr-only" }, locale().messages.selection)],
                 },
               )
             : null,
