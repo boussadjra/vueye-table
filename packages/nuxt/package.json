@@ -1,6 +1,6 @@
 {
   "name": "@vueye-table/nuxt",
-  "version": "3.0.0-rc.3",
+  "version": "3.0.0-rc.4",
   "description": "Nuxt module for vueye-table: auto-imported components, composables, and styles.",
   "keywords": [
     "data-table",

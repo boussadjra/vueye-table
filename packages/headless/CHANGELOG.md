@@ -1,5 +1,13 @@
 # @vueye-table/headless
 
+## 3.0.0-rc.4
+
+### Patch Changes
+
+- Updated dependencies [367da91]
+  - @vueye-table/core@3.0.0-rc.4
+  - @vueye-table/vue@3.0.0-rc.4
+
 ## 3.0.0-rc.3
 
 ### Patch Changes
